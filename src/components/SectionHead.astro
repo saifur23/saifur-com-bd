@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  meta?: string;
+  href?: string;
+  label?: string;
+  external?: boolean;
+  id?: string;
+  class?: string;
+}
+
+const { title, meta, href, label = 'Open', external = false, id, class: className = '' } = Astro.props;
+---
+
+<div class:list={['section-head', className]}>
+  <h2 id={id}>{title}</h2>
+
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+    {meta && <p class="hud">{meta}</p>}
+    {
+      href && (
+        <a
+          href={href}
+          class="link-action"
+          {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
+          {label}
+          <Icon name="arrow-right" size={14} />
+        </a>
+      )
+    }
+  </div>
+</div>

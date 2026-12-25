@@ -1,0 +1,75 @@
+---
+import SectionHead from './SectionHead.astro';
+import { site } from '../data/site';
+
+const rows = [
+  { key: 'Design', min: 'Custom, responsive', rec: 'Custom + art direction' },
+  { key: 'Build', min: 'WordPress', rec: 'WordPress or any stack' },
+  { key: 'Copy', min: 'Your copy, edited', rec: 'Written from scratch' },
+  { key: 'SEO', min: 'On-page essentials', rec: 'On-page + AI search' },
+  { key: 'Automation', min: 'Contact and follow-up', rec: 'Marketing automation' },
+  { key: 'Security', min: 'Hardened install', rec: 'Hardened + monitoring' },
+  { key: 'Upkeep', min: 'Fix window after launch', rec: 'Ongoing maintenance' },
+  { key: 'Handover', min: 'Notes + walkthrough', rec: 'Notes, walkthrough, video' },
+  { key: 'Hosting', min: 'Your host', rec: 'Managed on USA Hosting' },
+];
+---
+
+<section class="section" aria-labelledby="scope-heading">
+  <div class="shell">
+    <SectionHead id="scope-heading" title="Scope check" meta="// what you get" />
+
+    <p class="mt-5 max-w-[56ch] text-sm leading-relaxed text-steel">
+      The smallest build I will take on, and the version most clients end up with. Same person, same
+      standards. The difference is how much of the job you want handed over.
+    </p>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      <div class="scope">
+        <p class="scope-head">Minimum build</p>
+        {
+          rows.map((row) => (
+            <div class="scope-row">
+              <span class="scope-key">{row.key}</span>
+              <span class="scope-value">{row.min}</span>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="scope" data-emphasis="true">
+        <p class="scope-head">
+          Recommended build
+          <span class="ml-auto text-[0.625rem] tracking-[0.16em] opacity-70">Most chosen</span>
+        </p>
+        {
+          rows.map((row) => (
+            <div class="scope-row">
+              <span class="scope-key">{row.key}</span>
+              {row.key === 'Hosting' ? (
+                <a
+                  href={site.hosting.href}
+                  class="scope-value data-link"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {row.rec}
+                </a>
+              ) : (
+                <span class="scope-value">{row.rec}</span>
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <p class="mt-6 text-sm leading-relaxed text-steel">
+      Hosting runs through <a href={site.hosting.href} class="data-link" target="_blank" rel="noopener">USA Hosting</a>, my own service. It is optional, and you are never locked in.
+    </p>
+
+    <p class="hud mt-3 normal-case tracking-normal">
+      Nothing outside these rows is a hidden extra. It is a conversation before the build starts.
+    </p>
+  </div>
+</section>

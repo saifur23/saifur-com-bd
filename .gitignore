@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Local scratch
+.tmp/
+*.log
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Large design reference (spec stays in example-design.md)
+example.png

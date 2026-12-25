@@ -1,0 +1,52 @@
+---
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Page
+  title="Page not found | Saifur Rahman"
+  description="That page does not exist. Head back to the work or get in touch."
+  current="/404/"
+  dock={false}
+>
+  <section class="section">
+    <div class="shell">
+      <p class="hud hud-ember">Error 404 · page not found</p>
+
+      <h1 class="display mt-6">
+        <span class="display-outline block">Signal</span>
+        <span class="display-acid block">lost.</span>
+      </h1>
+
+      <p class="mt-7 max-w-[46ch] text-base leading-relaxed text-steel md:text-lg">
+        The link is wrong, or the page moved. The work and the lab are both one click away.
+      </p>
+
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <a href="/work/" class="btn btn-primary">
+          See the work
+          <Icon name="arrow-right" size={18} />
+        </a>
+        <a href="/" class="btn btn-outline">Back to the start</a>
+      </div>
+
+      <div class="mt-16 grid gap-px border-t border-edge sm:grid-cols-3">
+        {
+          [
+            { href: '/work/', label: 'Selected work' },
+            { href: '/lab/', label: 'The lab' },
+            { href: '/contact/', label: 'Get in touch' },
+          ].map((link) => (
+            <a
+              href={link.href}
+              class="group flex items-center justify-between gap-4 border-b border-edge-soft py-5 text-sm text-steel transition-colors hover:text-acid sm:border-b-0 sm:pr-6"
+            >
+              {link.label}
+              <Icon name="arrow-right" size={14} />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Page>

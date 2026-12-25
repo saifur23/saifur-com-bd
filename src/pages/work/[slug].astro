@@ -1,0 +1,265 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import ProjectPlate from '../../components/ProjectPlate.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LaunchPanel from '../../components/LaunchPanel.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('work', ({ data }) => !data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const data = entry.data;
+
+const all = (await getCollection('work', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const currentIndex = all.findIndex((item) => item.id === entry.id);
+const next = all[(currentIndex + 1) % all.length];
+
+const hasBody = Boolean(entry.body?.trim());
+const { Content } = hasBody ? await render(entry) : { Content: null };
+
+const numeral = String(currentIndex + 1).padStart(2, '0');
+const host = data.url ? new URL(data.url).hostname.replace(/^www\./, '') : null;
+
+const hasNarrative = Boolean(data.problem || data.approach || data.outcome);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: data.title,
+  description: data.summary,
+  url: data.url,
+  dateCreated: data.year,
+  creator: { '@type': 'Person', name: site.name, url: site.url },
+  about: data.sector,
+};
+---
+
+<Page
+  title={`${data.title}, ${data.sector} | Saifur Rahman`}
+  description={data.summary}
+  current="/work/"
+  canonical={`/work/${entry.id}/`}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <PageHeader
+    eyebrow={`Project ${numeral}${data.featured ? ' · featured' : ''}`}
+    title={data.title}
+    intro={data.summary}
+    meta={data.year ?? host ?? undefined}
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Work', href: '/work/' },
+      { label: data.title },
+    ]}
+  >
+    {
+      data.url && (
+        <a href={data.url} class="btn btn-outline mt-8" target="_blank" rel="noopener noreferrer">
+          Visit {host}
+          <Icon name="external" size={15} />
+        </a>
+      )
+    }
+  </PageHeader>
+
+  <article>
+    <div class="shell py-10 md:py-14">
+      <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,17rem)] lg:gap-16">
+        <div class="min-w-0">
+          {
+            data.cover ? (
+              <figure>
+                <div class="plate aspect-[16/10]">
+                  <img
+                    src={data.cover.src}
+                    alt={data.cover.alt}
+                    width="1280"
+                    height="800"
+                    loading="eager"
+                  />
+                </div>
+                {data.cover.caption && <figcaption class="hud mt-3">{data.cover.caption}</figcaption>}
+              </figure>
+            ) : (
+              <ProjectPlate name={data.title} sector={data.sector} index={`FIG. ${numeral}`} />
+            )
+          }
+
+          {
+            hasNarrative && (
+              <div class="mt-12 space-y-10">
+                {data.problem && (
+                  <section>
+                    <h2 class="text-h3">The problem</h2>
+                    <div class="prose mt-4">
+                      <p>{data.problem}</p>
+                    </div>
+                  </section>
+                )}
+                {data.approach && (
+                  <section>
+                    <h2 class="text-h3">What I did</h2>
+                    <div class="prose mt-4">
+                      <p>{data.approach}</p>
+                    </div>
+                  </section>
+                )}
+                {data.outcome && (
+                  <section>
+                    <h2 class="text-h3">Where it landed</h2>
+                    <div class="prose mt-4">
+                      <p>{data.outcome}</p>
+                    </div>
+                  </section>
+                )}
+              </div>
+            )
+          }
+
+          {
+            Content && (
+              <div class="prose mt-12">
+                <Content />
+              </div>
+            )
+          }
+
+          {
+            data.gallery.length > 0 && (
+              <div class="mt-12 grid gap-5 sm:grid-cols-2">
+                {data.gallery.map((shot) => (
+                  <figure>
+                    <div class="plate aspect-[4/3]">
+                      <img src={shot.src} alt={shot.alt} width="800" height="600" loading="lazy" />
+                    </div>
+                    {shot.caption && <figcaption class="hud mt-2">{shot.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            )
+          }
+
+          {
+            data.testimonial && (
+              <blockquote class="mt-12 border-l-2 border-acid pl-6">
+                <p class="font-sans text-xl leading-relaxed text-chalk">
+                  “{data.testimonial.quote}”
+                </p>
+                <footer class="hud mt-4">
+                  {data.testimonial.author}
+                  {data.testimonial.role && <span>, {data.testimonial.role}</span>}
+                </footer>
+              </blockquote>
+            )
+          }
+        </div>
+
+        <aside aria-label="Project facts" class="lg:sticky lg:top-24 lg:self-start">
+          <dl class="data">
+            <div class="data-row">
+              <dt class="hud">Client</dt>
+              <dd class="data-value">{data.client}</dd>
+            </div>
+            <div class="data-row">
+              <dt class="hud">Sector</dt>
+              <dd class="data-value">{data.sector}</dd>
+            </div>
+            {
+              data.year && (
+                <div class="data-row">
+                  <dt class="hud">Year</dt>
+                  <dd class="data-value">{data.year}</dd>
+                </div>
+              )
+            }
+            {
+              data.stack.length > 0 && (
+                <div class="data-row">
+                  <dt class="hud">Built with</dt>
+                  <dd class="data-value">{data.stack.join(', ')}</dd>
+                </div>
+              )
+            }
+            {
+              data.url && (
+                <div class="data-row">
+                  <dt class="hud">Live</dt>
+                  <dd class="data-value">
+                    <a
+                      href={data.url}
+                      class="data-link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {host}
+                    </a>
+                  </dd>
+                </div>
+              )
+            }
+            {
+              data.services.length > 0 && (
+                <div class="data-row">
+                  <dt class="hud">Services</dt>
+                  <dd class="data-value">
+                    <ul class="space-y-1">
+                      {data.services.map((service) => (
+                        <li>{service}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              )
+            }
+          </dl>
+
+          {
+            !hasNarrative && (
+              <p class="panel-inset mt-6 p-4 text-xs leading-relaxed text-ash">
+                A short record. If you need the full build story on this project, ask and I will
+                walk you through it.
+              </p>
+            )
+          }
+        </aside>
+      </div>
+    </div>
+
+    <nav aria-label="Next project" class="border-t border-edge">
+      <div class="shell">
+        <a href={`/work/${next.id}/`} class="next-project group">
+          <span class="hud">Next project</span>
+          <span class="flex items-center gap-4">
+            <span
+              class="font-display text-[1.375rem] font-bold uppercase leading-tight tracking-[0.02em] text-chalk transition-colors group-hover:text-acid md:text-[1.75rem]"
+            >
+              {next.data.title}
+            </span>
+            <Icon name="arrow-right" size={20} class="text-ash transition-colors group-hover:text-acid" />
+          </span>
+        </a>
+      </div>
+    </nav>
+  </article>
+
+  <LaunchPanel id="work-detail-cta" />
+</Page>
+
+<style>
+  .next-project {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-block: 2rem;
+  }
+</style>

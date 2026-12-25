@@ -1,0 +1,45 @@
+---
+interface Props {
+  name: string;
+  sector?: string;
+  index?: string;
+  ratio?: string;
+  class?: string;
+}
+
+const { name, sector, index, ratio = 'aspect-[16/10]', class: className = '' } = Astro.props;
+---
+
+<div
+  class:list={['plate relative overflow-hidden', ratio, className]}
+  role="img"
+  aria-label={`Screenshot placeholder for ${name}${sector ? `, ${sector}` : ''}`}
+>
+  <div class="grid-fill absolute inset-0" aria-hidden="true"></div>
+
+  <div class="absolute inset-4 border border-edge-soft" aria-hidden="true"></div>
+
+  <div
+    class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-45"
+    aria-hidden="true"
+  >
+    <svg viewBox="0 0 60 60" width="60" height="60" fill="none">
+      <path d="M30 12v36M12 30h36" stroke="#5E667A" stroke-width="1" />
+      <circle cx="30" cy="30" r="13" stroke="#5E667A" stroke-width="1" />
+    </svg>
+  </div>
+
+  <div class="absolute inset-0 flex flex-col justify-between p-5 md:p-6">
+    <div class="flex items-start justify-between gap-4">
+      {index && <span class="hud hud-acid">{index}</span>}
+      <span class="hud ml-auto">Screenshot pending</span>
+    </div>
+
+    <div>
+      <p class="font-display text-lg font-bold uppercase leading-tight tracking-[0.02em] text-chalk">
+        {name}
+      </p>
+      {sector && <p class="mt-1.5 text-sm text-ash">{sector}</p>}
+    </div>
+  </div>
+</div>

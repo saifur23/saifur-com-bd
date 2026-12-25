@@ -1,0 +1,37 @@
+---
+import Base from './Base.astro';
+import Masthead from '../components/Masthead.astro';
+import Footer from '../components/Footer.astro';
+import Dock from '../components/Dock.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+  canonical?: string;
+  image?: string;
+  ogType?: 'website' | 'profile' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  dock?: boolean;
+}
+
+const {
+  title,
+  description,
+  current = '',
+  canonical,
+  image,
+  ogType,
+  jsonLd,
+  dock = true,
+} = Astro.props;
+---
+
+<Base title={title} description={description} canonical={canonical} image={image} ogType={ogType} jsonLd={jsonLd}>
+  <Masthead current={current} />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer />
+  {dock && <Dock />}
+</Base>

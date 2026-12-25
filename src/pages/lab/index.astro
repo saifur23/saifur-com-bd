@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import LabCard from '../../components/LabCard.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LaunchPanel from '../../components/LaunchPanel.astro';
+import Icon from '../../components/Icon.astro';
+
+const entries = (await getCollection('lab', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Page
+  title="Lab | apps built to demand by Saifur Rahman"
+  description="Web applications built to a business need: what works, what is unfinished, and what it takes to ship custom software alongside a website."
+  current="/lab/"
+>
+  <PageHeader
+    eyebrow="// lab"
+    title="Built,"
+    accent="on demand."
+    meta={`${String(entries.length).padStart(2, '0')} experiments`}
+    intro="Applications, not websites. Built to a real business need. Most are working locally but not deployed, and each one says so instead of putting up a dead link."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Lab' }]}
+  >
+    <div class="mt-6 max-w-[58ch] space-y-4 text-base leading-relaxed text-steel">
+      <p>
+        Some jobs need software rather than a page: a booking flow, a dashboard, an internal tool.
+        I build those the same way as a site: scoped, tested and handed over with the notes to run
+        them.
+      </p>
+      <p>
+        They are here because a portfolio should show what one operator can actually build. Where
+        something is finished enough to open, the link is real. Where it is not, the card says so.
+      </p>
+    </div>
+  </PageHeader>
+
+  <section class="section">
+    <div class="shell">
+      {
+        entries.length === 0 ? (
+          <div class="panel p-8">
+            <p class="font-display text-lg font-bold uppercase tracking-[0.02em] text-chalk">
+              Nothing published yet.
+            </p>
+            <p class="mt-2 max-w-[46ch] text-sm leading-relaxed text-steel">
+              The lab is being rebuilt. Projects appear here once they are described properly, not
+              before.
+            </p>
+          </div>
+        ) : (
+          <div class="grid gap-5 md:grid-cols-2">
+            {entries.map((entry, i) => (
+              <LabCard entry={entry} index={i + 1} />
+            ))}
+          </div>
+        )
+      }
+
+      <div class="mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-edge pt-8">
+        <p class="max-w-[48ch] text-sm leading-relaxed text-steel">
+          If you want to see how one of these works, ask. I would rather walk you through the code
+          than post a link that half-works.
+        </p>
+        <a href="/contact/" class="link-action">
+          Get in touch
+          <Icon name="arrow-right" size={14} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <LaunchPanel id="lab-cta" />
+</Page>

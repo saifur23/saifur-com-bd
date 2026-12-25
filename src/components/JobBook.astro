@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import JobRow from './JobRow.astro';
+
+interface Props {
+  entries: CollectionEntry<'work'>[];
+  showFeatured?: boolean;
+}
+
+const { entries, showFeatured = true } = Astro.props;
+---
+
+<ol class="ledger">
+  {entries.map((entry, i) => <JobRow entry={entry} index={i + 1} showFeatured={showFeatured} />)}
+</ol>

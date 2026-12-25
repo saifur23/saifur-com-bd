@@ -1,0 +1,152 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LaunchPanel from '../../components/LaunchPanel.astro';
+import Icon from '../../components/Icon.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('lab', ({ data }) => !data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const data = entry.data;
+
+const hasBody = Boolean(entry.body?.trim());
+const { Content } = hasBody ? await render(entry) : { Content: null };
+
+const status = {
+  live: { label: 'Live', tone: 'status-live' },
+  built: { label: 'Built, not deployed', tone: 'status-built' },
+  progress: { label: 'In progress', tone: 'status-progress' },
+}[data.status];
+---
+
+<Page
+  title={`${data.title}, Lab | Saifur Rahman`}
+  description={data.summary}
+  current="/lab/"
+  canonical={`/lab/${entry.id}/`}
+  ogType="article"
+>
+  <PageHeader
+    eyebrow="// lab experiment"
+    title={data.title}
+    intro={data.summary}
+    meta={data.kicker}
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Lab', href: '/lab/' },
+      { label: data.title },
+    ]}
+  >
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <span class:list={['status', status.tone]}>
+        <span class="dot" aria-hidden="true"></span>
+        {status.label}
+      </span>
+      {data.statusNote && <span class="hud">{data.statusNote}</span>}
+    </div>
+
+    <div class="mt-7 flex flex-wrap gap-3">
+      {
+        data.demo && (
+          <a href={data.demo} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            Open the app
+            <Icon name="external" size={17} />
+          </a>
+        )
+      }
+      {
+        data.repo && (
+          <a href={data.repo} class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+            Read the code
+            <Icon name="code" size={15} />
+          </a>
+        )
+      }
+    </div>
+
+    {
+      data.placeholder && (
+        <p class="panel-inset mt-8 max-w-[60ch] p-4 text-sm leading-relaxed text-steel">
+          <span class="hud hud-acid block">Placeholder entry</span>
+          <span class="mt-2 block">
+            This entry is a layout slot. The real project details have not been supplied yet, so
+            nothing here is a claim about work that exists.
+          </span>
+        </p>
+      )
+    }
+  </PageHeader>
+
+  <article>
+    <div class="shell py-10 md:py-14">
+      <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,17rem)] lg:gap-16">
+        <div class="min-w-0">
+          {
+            data.cover ? (
+              <figure>
+                <div class="plate aspect-[16/10]">
+                  <img
+                    src={data.cover.src}
+                    alt={data.cover.alt}
+                    width="1280"
+                    height="800"
+                    loading="eager"
+                  />
+                </div>
+                {data.cover.caption && <figcaption class="hud mt-3">{data.cover.caption}</figcaption>}
+              </figure>
+            ) : (
+              <div class="plate aspect-[16/10]">
+                <div class="grid-fill absolute inset-0" aria-hidden="true"></div>
+                <div class="absolute inset-4 border border-edge-soft" aria-hidden="true"></div>
+                <div class="absolute inset-0 grid place-items-center">
+                  <span class="hud">Screenshot pending</span>
+                </div>
+              </div>
+            )
+          }
+
+          {
+            Content && (
+              <div class="prose mt-12">
+                <Content />
+              </div>
+            )
+          }
+        </div>
+
+        <aside aria-label="Experiment facts" class="lg:sticky lg:top-24 lg:self-start">
+          <dl class="data">
+            <div class="data-row">
+              <dt class="hud">Type</dt>
+              <dd class="data-value">{data.kicker}</dd>
+            </div>
+            <div class="data-row">
+              <dt class="hud">Status</dt>
+              <dd class="data-value">{status.label}</dd>
+            </div>
+            {
+              data.stack.length > 0 && (
+                <div class="data-row">
+                  <dt class="hud">Built with</dt>
+                  <dd class="data-value">{data.stack.join(', ')}</dd>
+                </div>
+              )
+            }
+          </dl>
+
+          <a href="/lab/" class="link-action mt-8">
+            <Icon name="arrow-right" size={14} class="rotate-180" />
+            All experiments
+          </a>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  <LaunchPanel id="lab-detail-cta" />
+</Page>

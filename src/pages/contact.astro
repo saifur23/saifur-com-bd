@@ -1,0 +1,169 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const useful = [
+  'What the business does, in a sentence.',
+  'What the site has to achieve, and for whom.',
+  'Whether you have content, or need it written.',
+  'Any deadline that is real rather than hoped for.',
+  'A rough budget range, if you have one.',
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Saifur Rahman | Web development',
+  url: `${site.url}/contact/`,
+  email: site.email,
+  telephone: '+8801718015497',
+  areaServed: 'Worldwide',
+  owns: {
+    '@type': 'Organization',
+    name: 'USA Hosting',
+    url: site.hosting.href,
+  },
+};
+---
+
+<Page
+  title="Contact | Saifur Rahman"
+  description="Message Saifur Rahman on WhatsApp or by email about a website or app project. Working worldwide, with most clients in the US."
+  current="/contact/"
+  dock={false}
+  jsonLd={jsonLd}
+>
+  <PageHeader
+    eyebrow="// open channel"
+    title="Tell me what"
+    accent="it needs."
+    intro="WhatsApp is fastest and it is where most conversations start. Email works too if you would rather write it out. Either way, you get a straight answer about scope, cost and timing before anyone commits."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+    meta="UTC+6"
+  />
+
+  <section class="section">
+    <div class="shell">
+      <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16">
+        <div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href={site.whatsapp} class="btn btn-primary" rel="noopener">
+              Message on WhatsApp
+              <Icon name="message" size={19} />
+            </a>
+            <a href={`mailto:${site.email}?subject=Website%20project`} class="btn btn-outline">
+              Write an email
+              <Icon name="mail" size={15} />
+            </a>
+          </div>
+
+          <div class="mt-14">
+            <h2 class="hud hud-acid">Useful to include</h2>
+            <ul class="mark-list mt-5 max-w-[46ch]">
+              {useful.map((item) => <li>{item}</li>)}
+            </ul>
+            <p class="mt-6 max-w-[46ch] text-sm leading-relaxed text-ash">
+              None of that is a form. Send as much or as little as you like and we go from there.
+            </p>
+          </div>
+
+          <div class="mt-14">
+            <h2 class="hud hud-acid">Response time</h2>
+            <p class="mt-4 max-w-[52ch] text-sm leading-relaxed text-steel">
+              Messages during my working day usually get a reply the same day. I work in UTC+6, so
+              if you are in the US, expect a reply overnight your time.
+            </p>
+          </div>
+
+          <div class="mt-14 border-l-2 border-acid pl-5">
+            <p class="font-display text-sm font-bold uppercase tracking-[0.08em] text-chalk">
+              Prefer to talk first?
+            </p>
+            <p class="mt-2 max-w-[46ch] text-sm leading-relaxed text-steel">
+              Send a voice note instead of writing it out. I would rather hear the idea in your own
+              words than read a brief you had to compose.
+            </p>
+          </div>
+        </div>
+
+        <aside aria-label="Contact details">
+          <dl class="data">
+            <div class="data-row">
+              <dt class="hud">Phone and WhatsApp</dt>
+              <dd>
+                <a href={site.whatsapp} class="data-link" rel="noopener">{site.phoneDisplay}</a>
+              </dd>
+            </div>
+            <div class="data-row">
+              <dt class="hud">Email</dt>
+              <dd>
+                <a href={`mailto:${site.email}`} class="data-link break-all">{site.email}</a>
+              </dd>
+            </div>
+            <div class="data-row">
+              <dt class="hud">Working</dt>
+              <dd class="text-sm leading-relaxed text-chalk">{site.coverage}</dd>
+            </div>
+            <div class="data-row">
+              <dt class="hud">Hours</dt>
+              <dd class="text-sm leading-relaxed text-chalk">
+                Sunday to Thursday<br />
+                10:00 to 19:00 (UTC+6)
+              </dd>
+            </div>
+            <div class="data-row">
+              <dt class="hud">Hosting</dt>
+              <dd>
+                <a
+                  href={site.hosting.href}
+                  class="data-link"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  USA Hosting
+                </a>
+              </dd>
+            </div>
+            <div class="data-row">
+              <dt class="hud">Status</dt>
+              <dd class="flex items-center gap-2 text-sm text-chalk">
+                <span class="dot dot-live text-acid" aria-hidden="true"></span>
+                Taking new projects
+              </dd>
+            </div>
+          </dl>
+
+          <p class="panel-inset mt-6 p-4 text-xs leading-relaxed text-ash">
+            No form on this site. A form would mean a third-party service holding your message, and
+            WhatsApp or email reaches me faster anyway.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .mark-list li {
+    position: relative;
+    padding-left: 1.375rem;
+    padding-block: 0.4375rem;
+    border-bottom: 1px solid var(--color-edge-soft);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--color-steel);
+  }
+
+  .mark-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.85rem;
+    width: 5px;
+    height: 5px;
+    background-color: var(--color-acid);
+    transform: rotate(45deg);
+  }
+</style>

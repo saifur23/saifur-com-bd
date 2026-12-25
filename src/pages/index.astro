@@ -1,0 +1,202 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import { site } from '../data/site';
+import Hero from '../components/Hero.astro';
+import Telemetry from '../components/Telemetry.astro';
+import Systems from '../components/Systems.astro';
+import JobBook from '../components/JobBook.astro';
+import VideoTestimonial from '../components/VideoTestimonial.astro';
+import Process from '../components/Process.astro';
+import ScopeCheck from '../components/ScopeCheck.astro';
+import LabCard from '../components/LabCard.astro';
+import PortraitPlate from '../components/PortraitPlate.astro';
+import SectionHead from '../components/SectionHead.astro';
+import LaunchPanel from '../components/LaunchPanel.astro';
+import Icon from '../components/Icon.astro';
+
+const work = (await getCollection('work')).filter((entry) => !entry.data.draft);
+const lab = (await getCollection('lab')).filter((entry) => !entry.data.draft);
+
+const featured = work
+  .filter((entry) => entry.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const labOrdered = lab
+  .slice()
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 2);
+
+const sectors = [
+  'Business and services',
+  'Marketing',
+  'E-commerce',
+  'Real estate',
+  'Portfolio',
+  'News and media',
+  'Education',
+  'Health and wellness',
+  'Travel and tourism',
+  'Nonprofit',
+  'Food and recipes',
+  'Technology',
+  'Fashion and beauty',
+  'Sports and fitness',
+  'Automotive',
+  'Government',
+  'Art and culture',
+  'Community',
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: site.url,
+  jobTitle: 'Web developer',
+  description:
+    'Independent web developer building complete websites and apps since 2016: design, development, business-focused copy, technical SEO, security and hosting, for clients worldwide, most of them in the US.',
+  email: site.email,
+  telephone: '+8801718015497',
+  areaServed: 'Worldwide',
+  owns: {
+    '@type': 'Organization',
+    name: 'USA Hosting',
+    url: site.hosting.href,
+  },
+  sameAs: site.socials.map((social) => social.href),
+  knowsAbout: [
+    'Web design',
+    'WordPress development',
+    'Custom app development',
+    'Technical SEO',
+    'AI search optimisation',
+    'Marketing automation',
+    'Web security',
+    'Web hosting',
+  ],
+};
+---
+
+<Page
+  title="Saifur Rahman | Complete website solutions, start to finish"
+  description="Independent web developer building complete websites and apps since 2016: design, build, business-focused copy, SEO, marketing automation, security and hosting. Clients worldwide, most in the US."
+  current="/"
+  jsonLd={jsonLd}
+>
+  <Hero />
+  <Telemetry />
+
+  <section class="section border-t border-edge" aria-labelledby="work-heading" id="work">
+    <div class="shell">
+      <SectionHead
+        id="work-heading"
+        title="Featured work"
+        meta={`// ${String(featured.length).padStart(2, '0')} featured`}
+      />
+
+      <p class="mt-5 max-w-[56ch] text-sm leading-relaxed text-steel">
+        Twelve featured builds from more than a thousand projects since 2016. Most are live and run
+        by the client, and one is the project I am building now.
+      </p>
+
+      <div class="mt-9">
+        <JobBook entries={featured} showFeatured={false} />
+      </div>
+
+      <div class="mt-7 flex justify-end">
+        <a href="/work/" class="link-action">
+          All work, with detail
+          <Icon name="arrow-right" size={14} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Systems />
+  <VideoTestimonial />
+  <Process />
+  <ScopeCheck />
+
+  <section class="section border-t border-edge" aria-labelledby="lab-heading">
+    <div class="shell">
+      <SectionHead
+        id="lab-heading"
+        title="The lab"
+        meta="// app builds"
+        href="/lab/"
+        label="All experiments"
+      />
+
+      <p class="mt-5 max-w-[58ch] text-sm leading-relaxed text-steel">
+        Alongside client work I build web applications to demand, including booking tools,
+        dashboards and internal systems. Most are working locally but not deployed yet, and I label
+        each one honestly rather than putting a dead link on a portfolio.
+      </p>
+
+      <div class="mt-9 grid gap-5 md:grid-cols-2">
+        {labOrdered.map((entry, i) => <LabCard entry={entry} index={i + 1} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-edge" aria-labelledby="about-heading">
+    <div class="shell">
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16">
+        <div>
+          <PortraitPlate ratio="square" caption="Saifur Rahman" />
+        </div>
+
+        <div>
+          <p class="eyebrow">The operator</p>
+
+          <h2 id="about-heading" class="mt-5 text-h1">
+            One operator,<br class="hidden sm:block" /> start to finish.
+          </h2>
+
+          <div class="prose mt-6">
+            <p>
+              I am <strong>Saifur Rahman</strong>. I have been building for the web since 2016, with
+              over a thousand projects from a blank page to production and from small business sites
+              to applications.
+            </p>
+            <p>
+              My work covers the whole job: design, build, business-focused copy, technical SEO,
+              marketing automation, security and upkeep. That range is deliberate. A site handed
+              over half-finished is the most common complaint about freelance web work, and it is
+              what the process is designed around avoiding.
+            </p>
+            <p>
+              Most builds run on WordPress because it hands the client ownership. They can edit
+              their own content without calling me. Where a project needs another stack, I assess
+              it, explain the trade-offs and let the client choose. The <a href="/lab/">lab</a> is
+              where app builds go, labelled honestly.
+            </p>
+          </div>
+
+          <a href="/about/" class="link-action mt-8">
+            More about how I work
+            <Icon name="arrow-right" size={14} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-edge" aria-labelledby="sectors-heading">
+    <div class="shell">
+      <SectionHead id="sectors-heading" title="Sectors I work in" meta={`// ${sectors.length} logged`} />
+
+      <p class="mt-5 max-w-[52ch] text-sm leading-relaxed text-steel">
+        The sectors I have built for and take on. If yours is not listed, that is a conversation,
+        not a no.
+      </p>
+
+      <ul class="mt-9 flex flex-wrap gap-2.5">
+        {sectors.map((sector) => <li class="chip chip-mark">{sector}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <LaunchPanel />
+</Page>

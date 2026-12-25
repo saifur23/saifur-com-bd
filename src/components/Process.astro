@@ -1,0 +1,68 @@
+---
+import SectionHead from './SectionHead.astro';
+
+const steps = [
+  {
+    n: '01',
+    title: 'Consultation and plan',
+    body: 'A detailed conversation about your goals, audience and requirements, plus an honest read on the stack, the scope and what the build will take.',
+  },
+  {
+    n: '02',
+    title: 'Design and build',
+    body: 'A design that reflects your brand and speaks to your audience, then development focused on a functional, responsive, user-friendly site.',
+  },
+  {
+    n: '03',
+    title: 'Content, SEO and automation',
+    body: 'Business-focused copy, technical and on-page SEO, AI-search readiness, and the marketing automation that handles the follow-up.',
+  },
+  {
+    n: '04',
+    title: 'Review, launch, maintain',
+    body: 'Testing and quality checks, your approval, then launch with security in place, maintenance as needed and hosting if you want it managed.',
+  },
+];
+---
+
+<section class="section" aria-labelledby="process-heading">
+  <div class="shell">
+    <SectionHead id="process-heading" title="How a site gets built" meta="// setup" />
+
+    <p class="mt-5 max-w-[56ch] text-sm leading-relaxed text-steel">
+      Four stages, one person on the line throughout. You always know which one you are in and what
+      comes next.
+    </p>
+
+    <ol class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      {
+        steps.map((step) => (
+          <li class="panel step-card">
+            <span class="step-num" aria-hidden="true">{step.n}</span>
+            <h3 class="mt-5 min-h-[2.5em] text-[0.9375rem] leading-snug tracking-[0.03em]">
+              {step.title}
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-steel">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .step-card {
+    padding: 1.5rem 1.5rem 1.75rem;
+  }
+
+  .step-num {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 3.25rem;
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(198, 255, 61, 0.55);
+  }
+</style>

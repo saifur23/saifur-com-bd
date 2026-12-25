@@ -1,0 +1,88 @@
+---
+import SectionHead from './SectionHead.astro';
+import Icon from './Icon.astro';
+
+const systems = [
+  {
+    n: '01',
+    icon: 'layers' as const,
+    title: 'Full scope',
+    body: 'Design, build, business-focused copy, SEO, marketing automation and security under one hand, from scratch to production.',
+  },
+  {
+    n: '02',
+    icon: 'key' as const,
+    title: 'Your stack',
+    body: 'WordPress is the default because you can edit it yourself. When the job needs something else, I assess it, recommend a stack, and you decide.',
+  },
+  {
+    n: '03',
+    icon: 'search' as const,
+    title: 'Built to be found',
+    body: 'Technical SEO and AI-search readiness, so the site surfaces in Google and in answer engines.',
+  },
+  {
+    n: '04',
+    icon: 'pulse' as const,
+    title: 'Kept running',
+    body: 'Hardening, updates, backups and maintenance after launch. Hosting runs on USA Hosting if you want it handled.',
+  },
+];
+---
+
+<section class="section" aria-labelledby="systems-heading">
+  <div class="shell">
+    <SectionHead id="systems-heading" title="Why clients stay" meta="// 04 systems" />
+
+    <p class="mt-5 max-w-[56ch] text-sm leading-relaxed text-steel">
+      Most portfolios stop at a design. This is the rest of the job, the parts that decide whether
+      the site is still working a year later.
+    </p>
+
+    <div class="panel mt-10 grid overflow-hidden md:grid-cols-2 lg:grid-cols-4">
+      {
+        systems.map((system, i) => (
+          <article class:list={['system-cell', i > 0 && 'system-ruled']}>
+            <span class="hud hud-acid">{system.n}</span>
+            <Icon name={system.icon} size={24} class="mt-6 block text-chalk" />
+            <h3 class="mt-5 text-[0.9375rem] leading-tight tracking-[0.04em]">{system.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-steel">{system.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .system-cell {
+    padding: 1.75rem 1.5rem;
+  }
+
+  .system-ruled {
+    border-top: 1px solid var(--color-edge);
+  }
+
+  @media (min-width: 48rem) {
+    .system-cell:nth-child(n + 3) {
+      border-top: 1px solid var(--color-edge);
+    }
+  }
+
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .system-cell:nth-child(even) {
+      border-left: 1px solid var(--color-edge);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .system-cell {
+      border-top: 0;
+    }
+
+    .system-ruled {
+      border-top: 0;
+      border-left: 1px solid var(--color-edge);
+    }
+  }
+</style>

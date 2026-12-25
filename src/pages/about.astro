@@ -1,0 +1,198 @@
+---
+import Page from '../layouts/Page.astro';
+import PortraitPlate from '../components/PortraitPlate.astro';
+import PageHeader from '../components/PageHeader.astro';
+import LaunchPanel from '../components/LaunchPanel.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const credentials = [
+  { institution: 'National University of Bangladesh', detail: 'MBA, Management' },
+  { institution: 'National University of Bangladesh', detail: 'BBA, Management' },
+  { institution: 'Diploma in Web Design and Development', detail: 'Design and development' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: `${site.url}/about/`,
+  jobTitle: 'Web developer',
+  email: site.email,
+  telephone: '+8801718015497',
+  areaServed: 'Worldwide',
+  owns: {
+    '@type': 'Organization',
+    name: 'USA Hosting',
+    url: site.hosting.href,
+  },
+  alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'National University of Bangladesh' }],
+  sameAs: site.socials.map((social) => social.href),
+};
+---
+
+<Page
+  title="About Saifur Rahman, web developer"
+  description="Saifur Rahman is an independent web developer building complete websites and apps since 2016: design, copy, SEO, marketing automation, security and hosting. Working worldwide, most clients in the US."
+  current="/about/"
+  ogType="profile"
+  jsonLd={jsonLd}
+>
+  <PageHeader
+    eyebrow="// about the operator"
+    title="The whole job."
+    accent="Start to finish."
+    intro="Design, build, copy, SEO, marketing automation, security, hosting. That is the scope I have worked in since 2016, and it is why clients stay after launch."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
+    meta="Since 2016"
+  />
+
+  <section class="section">
+    <div class="shell">
+      <div class="grid gap-12 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] lg:gap-16">
+        <div class="lg:sticky lg:top-24 lg:self-start">
+          <PortraitPlate ratio="portrait" caption="Saifur Rahman" />
+
+          <dl class="data mt-8">
+            <div class="data-row">
+              <dt class="hud">Working</dt>
+              <dd class="data-value">{site.coverage}</dd>
+            </div>
+            <div class="data-row">
+              <dt class="hud">Building since</dt>
+              <dd class="data-value">{site.since}</dd>
+            </div>
+            <div class="data-row">
+              <dt class="hud">Availability</dt>
+              <dd class="data-value flex items-center gap-2">
+                <span class="dot dot-live text-acid" aria-hidden="true"></span>
+                Taking new projects
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="min-w-0">
+          <div class="prose">
+            <p>
+              I am <strong>Saifur Rahman</strong>. I have been building for the web since 2016, with
+              over a thousand projects from a first sketch to production and from business sites to
+              applications. A BBA and MBA in Management, plus a Diploma in Web Design and
+              Development, are why clients get a plan and a scope alongside the design.
+            </p>
+
+            <h2>What I actually do</h2>
+            <p>
+              Most of my work is a complete website: the design, the build, the words, the SEO, the
+              security, the marketing automation and the maintenance afterwards. The industries
+              vary, the job does not. A client comes with a business problem and leaves with a site
+              that a customer can use.
+            </p>
+            <p>
+              I also take on the sites that were built years ago and no longer fit: a redesign that
+              keeps the content and the rankings, and moves the design, speed and structure to what
+              the business needs now.
+            </p>
+
+            <h2>WordPress by default, not by rule</h2>
+            <p>
+              Most builds run on WordPress because it hands the client ownership: they can edit
+              their own content without calling me. That is the correct outcome, and it is why I
+              default to it.
+            </p>
+            <p>
+              Where a project needs something else, such as a bespoke application, a headless front
+              end or a different CMS, I assess it against the requirement, price the trade-offs and
+              recommend a stack. The client chooses. I am not selling one platform.
+            </p>
+
+            <h2>Built for how search works now</h2>
+            <p>
+              Search moved. Meta tags alone no longer decide whether a business gets found; the site
+              has to be readable to answer engines as well as to Google. I build clean structure,
+              schema, fast pages and copy that answers a real question, so the site surfaces in AI
+              results and in the classic ones.
+            </p>
+
+            <h2>Why the lab exists</h2>
+            <p>
+              Some jobs need software more than a website: a booking flow, a dashboard, an internal
+              tool. The <a href="/lab/">lab</a> is where those builds go, labelled honestly. Some are
+              unfinished. None are faked.
+            </p>
+            <p>
+              It also keeps the client work current. Building applications is what stops website
+              work from settling into whatever was fashionable five years ago.
+            </p>
+
+            <h2>How I work with people</h2>
+            <p>
+              Starting with a conversation about the goal rather than a template. Telling you what
+              something will cost and what it will take before starting. Showing work early instead
+              of a surprise at the end. Handing over a site you can run yourself, with the
+              documentation to do it.
+            </p>
+            <p>
+              If hosting is part of the job it runs on
+              <a href={site.hosting.href} target="_blank" rel="noopener">USA Hosting</a>, my own
+              service. It is optional, and portable if you ever want to move.
+            </p>
+          </div>
+
+          <div class="mt-14">
+            <h2 class="hud hud-acid">Education</h2>
+            <dl class="mt-4 border-t border-edge">
+              {
+                credentials.map((item) => (
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-edge-soft py-4">
+                    <dt class="text-sm text-chalk">{item.institution}</dt>
+                    <dd class="hud">{item.detail}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+
+          <div class="mt-14">
+            <h2 class="hud hud-acid">Find me</h2>
+            <ul class="mt-4 flex flex-wrap gap-2.5">
+              {
+                site.socials.map((social) => (
+                  <li>
+                    <a
+                      href={social.href}
+                      class="chip chip-mark"
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                    >
+                      {social.label}
+                      <Icon name="external" size={12} />
+                    </a>
+                  </li>
+                ))
+              }
+              <li>
+                <a
+                  href={site.hosting.href}
+                  class="chip chip-mark"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  USA Hosting
+                  <Icon name="external" size={12} />
+                </a>
+              </li>
+              <li>
+                <a href={site.previousSite} class="chip" target="_blank" rel="noopener">
+                  saifur.work, previous portfolio
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <LaunchPanel id="about-cta" />
+</Page>

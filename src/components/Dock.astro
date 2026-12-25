@@ -1,0 +1,147 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<div class="dock" data-dock hidden>
+  <span class="dock-label">
+    <span class="dot dot-live text-acid" aria-hidden="true"></span>
+    <span class="hud hud-chalk">saifur.com.bd</span>
+    <span class="hud">· available</span>
+  </span>
+
+  <a href={site.whatsapp} class="btn btn-primary dock-btn" rel="noopener">
+    Message
+    <Icon name="message" size={15} />
+  </a>
+
+  <button type="button" class="dock-close" data-dock-close aria-label="Hide the contact bar">
+    <Icon name="close" size={14} />
+  </button>
+</div>
+
+<style>
+  .dock {
+    position: fixed;
+    left: 50%;
+    bottom: 1.25rem;
+    translate: -50% 0;
+    z-index: 70;
+    display: none;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.375rem 0.375rem 0.375rem 1rem;
+    border: 1px solid var(--color-edge);
+    border-radius: var(--radius-pill);
+    background-color: rgba(14, 17, 23, 0.94);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 18px 50px -22px rgba(0, 0, 0, 0.9);
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 260ms ease-out,
+      transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (min-width: 64rem) {
+    .dock {
+      display: flex;
+    }
+  }
+
+  .dock.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .dock.is-suppressed {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+  }
+
+  .dock-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .dock-btn {
+    height: 2.75rem;
+    padding-inline: 1rem;
+    font-size: var(--text-2xs);
+    letter-spacing: 0.12em;
+    clip-path: polygon(
+      8px 0,
+      100% 0,
+      100% calc(100% - 8px),
+      calc(100% - 8px) 100%,
+      0 100%,
+      0 8px
+    );
+  }
+
+  .dock-close {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    color: var(--color-ash);
+    cursor: pointer;
+    transition: color 160ms ease-out;
+  }
+
+  .dock-close:hover {
+    color: var(--color-chalk);
+  }
+</style>
+
+<script>
+  const dock = document.querySelector<HTMLElement>('[data-dock]');
+  const close = document.querySelector<HTMLButtonElement>('[data-dock-close]');
+  const KEY = 'dock-dismissed';
+
+  let dismissed = false;
+  try {
+    dismissed = sessionStorage.getItem(KEY) === '1';
+  } catch {
+    dismissed = false;
+  }
+
+  if (dock && !dismissed) {
+    const onScroll = () => {
+      if (window.scrollY > 620) {
+        dock.hidden = false;
+        requestAnimationFrame(() => dock.classList.add('is-visible'));
+        window.removeEventListener('scroll', onScroll);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Step out of the way once the footer is on screen.
+    const footer = document.querySelector('.site-footer');
+    if (footer && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        ([entry]) => dock.classList.toggle('is-suppressed', entry.isIntersecting),
+        { rootMargin: '0px 0px -15% 0px' },
+      );
+      observer.observe(footer);
+    }
+  }
+
+  close?.addEventListener('click', () => {
+    if (!dock) return;
+    dock.classList.remove('is-visible');
+    try {
+      sessionStorage.setItem(KEY, '1');
+    } catch {
+      /* storage can be unavailable; the bar simply returns next visit */
+    }
+    window.setTimeout(() => {
+      dock.hidden = true;
+    }, 260);
+  });
+</script>

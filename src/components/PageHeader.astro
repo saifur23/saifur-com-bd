@@ -1,0 +1,61 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  accent?: string;
+  intro?: string;
+  crumbs: { label: string; href?: string }[];
+  meta?: string;
+  id?: string;
+}
+
+const { eyebrow, title, accent, intro, crumbs, meta, id = 'page-heading' } = Astro.props;
+---
+
+<header class="border-b border-edge">
+  <div class="shell pb-10 pt-9 md:pb-14 md:pt-12">
+    <nav aria-label="Breadcrumb" class="hud">
+      <ol class="flex flex-wrap items-center gap-2">
+        {
+          crumbs.map((crumb, i) => (
+            <li class="flex items-center gap-2">
+              {i > 0 && (
+                <span aria-hidden="true" class="text-edge">
+                  /
+                </span>
+              )}
+              {crumb.href ? (
+                <a href={crumb.href} class="transition-colors hover:text-acid">
+                  {crumb.label}
+                </a>
+              ) : (
+                <span aria-current="page" class="text-chalk">
+                  {crumb.label}
+                </span>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <div class="mt-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-6 md:mt-12">
+      <div>
+        <p class="eyebrow">{eyebrow}</p>
+        <h1
+          id={id}
+          class="mt-5 max-w-[18ch] font-display text-h1 font-bold uppercase leading-[0.98] tracking-[-0.02em]"
+        >
+          {title}
+          {accent && <span class="block text-acid">{accent}</span>}
+        </h1>
+      </div>
+
+      {meta && <p class="hud hidden pb-2 md:block">{meta}</p>}
+    </div>
+
+    {intro && <p class="mt-6 max-w-[58ch] text-base leading-relaxed text-steel md:text-lg">{intro}</p>}
+
+    <slot />
+  </div>
+</header>

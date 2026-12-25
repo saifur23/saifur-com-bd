@@ -1,0 +1,76 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+  index: number;
+  showFeatured?: boolean;
+}
+
+const { entry, index, showFeatured = true } = Astro.props;
+const { title, sector, stack, year, featured, url } = entry.data;
+const slugHref = `/work/${entry.id}/`;
+const numeral = String(index).padStart(2, '0');
+const host = url ? new URL(url).hostname.replace(/^www\./, '') : null;
+---
+
+<li class="ledger-item" data-ledger-item data-requires={entry.data.kind}>
+  <a href={slugHref} class="ledger-link">
+    <span class="ledger-index">{numeral}</span>
+
+    <span class="min-w-0">
+      <span class="ledger-title">
+        {title}
+        {featured && showFeatured && <span class="featured-tag">Featured</span>}
+      </span>
+      <span class="ledger-sector">{sector}</span>
+    </span>
+
+    <span class="ledger-facts hud">
+      {stack.length > 0 && <span>{stack.join(' · ')}</span>}
+      {year && <span aria-hidden="true" class="text-edge">/</span>}
+      {year && <span>{year}</span>}
+      {
+        host && (
+          <>
+            <span aria-hidden="true" class="text-edge">/</span>
+            <span class="normal-case tracking-normal text-xs text-steel">{host}</span>
+          </>
+        )
+      }
+    </span>
+  </a>
+
+  {
+    url && (
+      <a
+        href={url}
+        class="ledger-visit"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Visit ${title} live site (opens in a new tab)`}
+      >
+        <Icon name="external" size={15} />
+      </a>
+    )
+  }
+</li>
+
+<style>
+  .featured-tag {
+    display: inline-block;
+    margin-left: 0.625rem;
+    padding: 0.1875rem 0.375rem;
+    border: 1px solid color-mix(in oklab, var(--color-acid) 45%, transparent);
+    border-radius: 2px;
+    font-family: var(--font-display);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    vertical-align: 0.15em;
+    color: var(--color-acid);
+    white-space: nowrap;
+  }
+</style>

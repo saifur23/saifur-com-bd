@@ -1,0 +1,141 @@
+---
+import { nav, site } from '../data/site';
+import Mark from './Mark.astro';
+
+const year = new Date().getFullYear();
+const links = [{ label: 'Home', href: '/' }, ...nav];
+---
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))] lg:gap-8 lg:py-16">
+      <div>
+        <a href="/" class="inline-flex items-center gap-3" aria-label="Saifur Rahman, home">
+          <Mark size={26} />
+          <span class="font-display text-[0.8125rem] font-bold uppercase tracking-[0.12em] text-chalk">
+            Saifur Rahman
+          </span>
+        </a>
+
+        <p class="mt-5 max-w-[32ch] text-sm leading-relaxed text-steel">
+          Complete website solutions: design, build, copy, SEO, marketing automation, security and
+          hosting. One person, start to finish, since 2016.
+        </p>
+
+        <p class="mt-6 flex items-center gap-2">
+          <span class="dot dot-live text-acid" aria-hidden="true"></span>
+          <span class="hud hud-chalk">Taking work</span>
+        </p>
+      </div>
+
+      <nav aria-label="Footer">
+        <p class="hud">Navigate</p>
+        <ul class="mt-4 space-y-2.5">
+          {
+            links.map((link) => (
+              <li>
+                <a href={link.href} class="footer-link">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <p class="hud">Contact</p>
+        <ul class="mt-4 space-y-2.5">
+          <li>
+            <a href={`mailto:${site.email}`} class="footer-link footer-link-plain break-all">
+              {site.email}
+            </a>
+          </li>
+          <li>
+            <a href={site.phoneHref} class="footer-link">{site.phoneDisplay}</a>
+          </li>
+          <li class="text-sm leading-relaxed text-steel">{site.coverage}</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="hud">Elsewhere</p>
+        <ul class="mt-4 space-y-2.5">
+          {
+            site.socials.map((social) => (
+              <li>
+                <a
+                  href={social.href}
+                  class="footer-link"
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                >
+                  {social.label}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a
+              href={site.hosting.href}
+              class="footer-link"
+              target="_blank"
+              rel="noopener"
+            >
+              {site.hosting.label}
+            </a>
+          </li>
+          <li>
+            <a href={site.previousSite} class="footer-link" target="_blank" rel="noopener">
+              saifur.work
+            </a>
+            <span class="hud ml-2">previous</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="hud">© {year} Saifur Rahman · Working worldwide</p>
+      <p class="hud">Design to hosting, handled by one operator</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-edge);
+    background-color: rgba(7, 8, 12, 0.6);
+  }
+
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-display);
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-steel);
+    transition: color 160ms ease-out;
+  }
+
+  .footer-link:hover {
+    color: var(--color-acid);
+  }
+
+  .footer-link-plain {
+    text-transform: none;
+    letter-spacing: 0.03em;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--color-edge-soft);
+  }
+</style>

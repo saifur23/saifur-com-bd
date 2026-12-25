@@ -1,0 +1,40 @@
+---
+interface Props {
+  ratio?: 'portrait' | 'square';
+  caption?: string;
+  class?: string;
+}
+
+const { ratio = 'portrait', caption, class: className = '' } = Astro.props;
+const ratioClass = ratio === 'portrait' ? 'aspect-[4/5]' : 'aspect-square';
+---
+
+<figure class:list={[className]}>
+  <div class:list={['plate relative overflow-hidden', ratioClass]}>
+    <img
+      src="/fig-02-portrait.webp"
+      alt="Saifur Rahman, independent web developer"
+      width="1000"
+      height="1250"
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-cover object-[50%_18%]"
+    />
+
+    <div class="pointer-events-none absolute inset-3 border border-chalk/10" aria-hidden="true"></div>
+
+    <div
+      class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-void/70 to-transparent"
+      aria-hidden="true"
+    ></div>
+  </div>
+
+  {
+    caption && (
+      <figcaption class="hud mt-3 flex items-start gap-2">
+        <span class="mt-[0.55em] h-px w-4 shrink-0 bg-edge" aria-hidden="true" />
+        {caption}
+      </figcaption>
+    )
+  }
+</figure>

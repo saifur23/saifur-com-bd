@@ -1,0 +1,141 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import JobBook from '../../components/JobBook.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LaunchPanel from '../../components/LaunchPanel.astro';
+
+const entries = (await getCollection('work'))
+  .filter((entry) => !entry.data.draft)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const kinds = [
+  { key: 'all', label: 'All work' },
+  { key: 'wordpress', label: 'WordPress' },
+  { key: 'custom', label: 'Custom build' },
+];
+
+const present = kinds.filter(
+  (kind) => kind.key === 'all' || entries.some((entry) => entry.data.kind === kind.key),
+);
+---
+
+<Page
+  title="Work | eighteen client websites by Saifur Rahman"
+  description="Eighteen client websites from more than a thousand projects since 2016, twelve of them featured. Design, build, copy, SEO, security and hosting by Saifur Rahman."
+  current="/work/"
+>
+  <PageHeader
+    eyebrow="// archive"
+    title="Eighteen sites."
+    accent="Twelve featured."
+    meta="2016 to now"
+    intro="Eighteen builds from the archive, twelve of them featured. Open any one for the facts and what I did on it."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Work' }]}
+  />
+
+  <section class="py-10 md:py-14">
+    <div class="shell">
+      <div
+        class="flex flex-wrap items-center gap-2.5 border-b border-edge pb-5"
+        role="group"
+        aria-label="Filter work by type"
+      >
+        {
+          present.map((kind, i) => (
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter={kind.key}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
+              {kind.label}
+              <span class="filter-count">
+                {kind.key === 'all'
+                  ? entries.length
+                  : entries.filter((entry) => entry.data.kind === kind.key).length}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <p class="hud mt-4" aria-live="polite" data-filter-status></p>
+
+      <div class="mt-7">
+        <JobBook entries={entries} />
+      </div>
+    </div>
+  </section>
+
+  <LaunchPanel id="work-cta" />
+</Page>
+
+<style>
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-edge);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-chip);
+    font-family: var(--font-display);
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--color-steel);
+    cursor: pointer;
+    transition:
+      color 160ms ease-out,
+      border-color 160ms ease-out,
+      background-color 160ms ease-out;
+  }
+
+  .filter-btn:hover {
+    color: var(--color-chalk);
+    border-color: color-mix(in oklab, var(--color-acid) 40%, transparent);
+  }
+
+  .filter-btn[aria-pressed='true'] {
+    background-color: var(--color-acid);
+    border-color: var(--color-acid);
+    color: var(--color-void);
+  }
+
+  .filter-count {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.7;
+  }
+</style>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-ledger-item]'));
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+
+  const apply = (key: string) => {
+    let shown = 0;
+
+    rows.forEach((row) => {
+      const matches = key === 'all' || row.dataset.requires === key;
+      row.hidden = !matches;
+      if (matches) shown += 1;
+    });
+
+    buttons.forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.filter === key));
+    });
+
+    if (status) {
+      status.textContent = `Showing ${shown} of ${rows.length} projects.`;
+    }
+  };
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => apply(button.dataset.filter ?? 'all'));
+  });
+</script>

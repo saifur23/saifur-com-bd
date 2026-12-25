@@ -1,0 +1,46 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+}
+
+const { id = 'launch', eyebrow = 'Taking work' } = Astro.props;
+---
+
+<section class="section" aria-labelledby={`${id}-heading`}>
+  <div class="shell">
+    <div class="panel-glow px-5 py-14 text-center md:px-10 md:py-20">
+      <p class="eyebrow eyebrow-center">{eyebrow}</p>
+
+      <h2
+        id={`${id}-heading`}
+        class="mx-auto mt-6 max-w-[16ch] font-display text-[clamp(2rem,5.6vw,4rem)] font-black uppercase leading-[0.94] tracking-[-0.02em] text-chalk"
+      >
+        Your site is<br />one message away.
+      </h2>
+
+      <p class="mx-auto mt-6 max-w-[46ch] text-sm leading-relaxed text-steel md:text-base">
+        Tell me what the site needs to do and who it is for. I'll tell you what it takes, what it
+        costs, and how long it runs.
+      </p>
+
+      <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a href={site.whatsapp} class="btn btn-primary" rel="noopener">
+          Message on WhatsApp
+          <Icon name="message" size={19} />
+        </a>
+        <a
+          href={`mailto:${site.email}?subject=Website%20project`}
+          class="btn btn-outline"
+        >
+          Email instead
+        </a>
+      </div>
+
+      <p class="hud mt-8">No form · no third-party scripts · replies within a day</p>
+    </div>
+  </div>
+</section>
