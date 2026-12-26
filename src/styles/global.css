@@ -718,6 +718,7 @@
   @media (min-width: 64rem) {
     .ledger-link {
       grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 17rem);
+      align-items: center;
       gap: 1.5rem;
       padding: 1.375rem 4.25rem 1.375rem 1rem;
     }
