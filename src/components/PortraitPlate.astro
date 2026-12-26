@@ -9,7 +9,7 @@ const { ratio = 'portrait', caption, class: className = '' } = Astro.props;
 const ratioClass = ratio === 'portrait' ? 'aspect-[4/5]' : 'aspect-square';
 ---
 
-<figure class:list={[className]}>
+<figure class:list={['reveal', className]}>
   <div class:list={['plate relative overflow-hidden', ratioClass]}>
     <img
       src="/fig-02-portrait-v3.webp"

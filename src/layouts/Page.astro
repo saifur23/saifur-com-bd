@@ -35,3 +35,24 @@ const {
   <Footer />
   {dock && <Dock />}
 </Base>
+
+<script>
+  const items = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
+
+  if (items.length) {
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            entry.target.classList.toggle('is-in', entry.isIntersecting);
+          }
+        },
+        { threshold: 0.01, rootMargin: '0px 0px -8% 0px' },
+      );
+
+      items.forEach((item) => observer.observe(item));
+    } else {
+      items.forEach((item) => item.classList.add('is-in'));
+    }
+  }
+</script>

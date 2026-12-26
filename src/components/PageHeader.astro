@@ -39,7 +39,7 @@ const { eyebrow, title, accent, intro, crumbs, meta, id = 'page-heading' } = Ast
       </ol>
     </nav>
 
-    <div class="mt-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-6 md:mt-12">
+    <div class="reveal mt-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-6 md:mt-12">
       <div>
         <p class="eyebrow">{eyebrow}</p>
         <h1
@@ -54,7 +54,16 @@ const { eyebrow, title, accent, intro, crumbs, meta, id = 'page-heading' } = Ast
       {meta && <p class="hud hidden pb-2 md:block">{meta}</p>}
     </div>
 
-    {intro && <p class="mt-6 max-w-[58ch] text-base leading-relaxed text-steel md:text-lg">{intro}</p>}
+    {
+      intro && (
+        <p
+          class="reveal mt-6 max-w-[58ch] text-base leading-relaxed text-steel md:text-lg"
+          style="--reveal-delay:80ms"
+        >
+          {intro}
+        </p>
+      )
+    }
 
     <slot />
   </div>

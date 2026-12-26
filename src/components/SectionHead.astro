@@ -14,7 +14,7 @@ interface Props {
 const { title, meta, href, label = 'Open', external = false, id, class: className = '' } = Astro.props;
 ---
 
-<div class:list={['section-head', className]}>
+<div class:list={['section-head reveal', className]}>
   <h2 id={id}>{title}</h2>
 
   <div class="flex flex-wrap items-center gap-x-6 gap-y-2">

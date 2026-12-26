@@ -15,7 +15,12 @@ const numeral = String(index).padStart(2, '0');
 const host = url ? new URL(url).hostname.replace(/^www\./, '') : null;
 ---
 
-<li class="ledger-item" data-ledger-item data-requires={entry.data.kind}>
+<li
+  class="ledger-item reveal"
+  data-ledger-item
+  data-requires={entry.data.kind}
+  style={`--reveal-delay:${Math.min((index - 1) * 45, 270)}ms`}
+>
   <a href={slugHref} class="ledger-link">
     <span class="ledger-index">{numeral}</span>
 
