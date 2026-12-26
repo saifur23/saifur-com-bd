@@ -7,4 +7,8 @@ order: 14
 stack: [WordPress]
 services: [Design, Build, Content, Booking setup]
 url: https://outboundcoach.com/
+cover:
+  src: /work-shots/outbound-coach.webp
+  alt: Outbound Coach homepage
+
 ---

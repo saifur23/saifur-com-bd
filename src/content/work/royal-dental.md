@@ -7,4 +7,8 @@ order: 7
 featured: true
 stack: [WordPress]
 url: http://royaldentaldemand.com/
+cover:
+  src: /work-shots/royal-dental.webp
+  alt: Royal Dental Demand homepage
+
 ---

@@ -36,9 +36,17 @@ cropped to 4:5 and graded for the About plate. They ship as:
 Both are 1× at roughly twice the rendered size, so they stay sharp on retina screens. If
 you re-shoot the portrait, replace the source and rebuild these two crops to match.
 
-**Client screenshots: still missing.** Case study lead plates show a designed
-`SCREENSHOT PENDING` plate instead of a grey box. Drop 16:10 images into `public/` and
-swap `ProjectPlate` for an `<img>` when you have them.
+**Client screenshots: 15 of 18 captured.** Live homepages were screenshotted at 1280×800
+and saved as `public/work-shots/<slug>.webp`, then attached through the `cover:` field in
+each work entry. Three still show the `SCREENSHOT PENDING` plate:
+
+| Entry | Why |
+|---|---|
+| `usp` | The site returns a 500 error. |
+| `spices` | `worldfoodcompany.net` no longer resolves. |
+| `service-reviews` | `servicereviews.ai` no longer resolves. |
+
+Re-capture those when the domains are back and add the same `cover:` block.
 
 ---
 

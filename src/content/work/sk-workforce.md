@@ -7,4 +7,8 @@ order: 6
 featured: true
 stack: [WordPress]
 url: http://skworkforce.pt/
+cover:
+  src: /work-shots/sk-workforce.webp
+  alt: SK Workforce Partners homepage
+
 ---

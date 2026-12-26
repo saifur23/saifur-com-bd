@@ -7,4 +7,8 @@ order: 4
 featured: true
 stack: [WordPress]
 url: https://eatcinnamon.com/
+cover:
+  src: /work-shots/cinnamon.webp
+  alt: Cinnamon homepage
+
 ---

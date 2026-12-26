@@ -8,4 +8,8 @@ featured: true
 stack: [WordPress]
 services: [Design, Build, Content, On-page SEO, Maintenance]
 url: https://axxessdoor.com/
+cover:
+  src: /work-shots/axxessdoor.webp
+  alt: Axxess Door homepage
+
 ---

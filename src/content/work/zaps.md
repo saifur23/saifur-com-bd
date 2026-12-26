@@ -8,4 +8,8 @@ featured: true
 kind: custom
 stack: [Next.js]
 url: https://www.zapelectrics.com/
+cover:
+  src: /work-shots/zaps.webp
+  alt: Zaps homepage
+
 ---

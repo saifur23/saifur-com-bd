@@ -7,4 +7,8 @@ order: 5
 featured: true
 stack: [WordPress]
 url: https://sikdermobile.com/
+cover:
+  src: /work-shots/sikder-mobile.webp
+  alt: Sikder Mobile homepage
+
 ---

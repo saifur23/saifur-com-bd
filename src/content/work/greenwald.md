@@ -7,4 +7,8 @@ order: 9
 featured: true
 stack: [WordPress]
 url: https://greenwaldip.com/
+cover:
+  src: /work-shots/greenwald.webp
+  alt: Greenwald IP homepage
+
 ---

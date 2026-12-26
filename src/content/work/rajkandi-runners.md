@@ -7,4 +7,8 @@ order: 12
 featured: true
 stack: [WordPress]
 url: http://rajkandirunners.com/
+cover:
+  src: /work-shots/rajkandi-runners.webp
+  alt: Rajkandi Runners homepage
+
 ---

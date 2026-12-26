@@ -8,4 +8,8 @@ featured: true
 stack: [WordPress]
 services: [Design, Build, Content, On-page SEO, Maintenance]
 url: https://commercialoutbound.ai/
+cover:
+  src: /work-shots/commercial-outbound.webp
+  alt: Commercial Outbound homepage
+
 ---

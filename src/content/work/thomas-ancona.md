@@ -7,4 +7,8 @@ order: 16
 stack: [WordPress]
 services: [Design, Build, Content]
 url: https://tomancona.com/
+cover:
+  src: /work-shots/thomas-ancona.webp
+  alt: Thomas Ancona homepage
+
 ---

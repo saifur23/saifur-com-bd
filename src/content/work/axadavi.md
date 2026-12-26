@@ -7,4 +7,8 @@ order: 17
 stack: [WordPress]
 services: [Design, Build, Content, On-page SEO]
 url: https://axadavitechsolutions.com/
+cover:
+  src: /work-shots/axadavi.webp
+  alt: Axadavi Tech Solutions homepage
+
 ---
