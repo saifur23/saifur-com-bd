@@ -24,13 +24,14 @@ These affect correctness, not looks. Verify each one.
 
 ## 2. Photos
 
-**Portrait: supplied.** `saifur.jpeg` was cut out, graded and composed onto the site's
-dark backdrop. It now ships as two files:
+**Portraits: supplied.** `fig1.png` is the studio headshot (already cut out) used in the
+hero ring, graded and framed on the site's dark backdrop. `fig2.jpeg` is the office scene,
+cropped to 4:5 and graded for the About plate. They ship as:
 
 | File | Use |
 |---|---|
-| `public/fig-01-studio-v2.webp` (1000×1000) | Hero ring on the home page |
-| `public/fig-02-portrait-v2.webp` (1000×1250) | Portrait plate on home and About |
+| `public/fig-01-studio-v3.webp` (1000×1000) | Hero ring on the home page |
+| `public/fig-02-portrait-v3.webp` (1000×1250) | Portrait plate on home and About |
 
 Both are 1× at roughly twice the rendered size, so they stay sharp on retina screens. If
 you re-shoot the portrait, replace the source and rebuild these two crops to match.

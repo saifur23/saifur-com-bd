@@ -91,7 +91,7 @@ src/
   pages/                   index, work/, lab/, about, contact, 404
 public/
   .htaccess  robots.txt  favicon.svg  og.png  apple-touch-icon.png
-  fig-01-studio-v2.webp  fig-02-portrait-v2.webp
+  fig-01-studio-v3.webp  fig-02-portrait-v3.webp
 ```
 
 ## Content
