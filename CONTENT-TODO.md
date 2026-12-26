@@ -13,7 +13,7 @@ These affect correctness, not looks. Verify each one.
 
 | # | Item | Where | Why it matters |
 |---|---|---|---|
-| 1 | `usp.usahosting.site` | `src/content/work/usp.md` | The site returns a 500 error on 26 Dec 2026. It is listed as the current project with no live link. Add `url:` once it is up. |
+| 1 | `usp.usahosting.site` | `src/content/work/usp.md` | Linked as United Steel Product (ongoing build), but returns a 500 error on 26 Dec 2026. Confirm once the build is live, or remove `url:` until it is. |
 | 2 | All client URLs | `src/content/work/*.md` → `url:` | Fetched and confirmed on 26 Dec 2026, except USP. Re-check before launch, since sites change. |
 | 3 | YouTube ID `cVRO3G1IrJ0` | `src/data/site.ts` → `testimonial.videoId` | The whole testimonial band depends on it. Confirm it plays and is not unlisted/private. |
 | 4 | Poster image `maxresdefault` | `src/components/VideoTestimonial.astro` | Not every video has a max-res thumbnail. If the teaser is blank, change `maxresdefault` to `hqdefault`. |
