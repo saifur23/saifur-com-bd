@@ -29,8 +29,8 @@ dark backdrop. It now ships as two files:
 
 | File | Use |
 |---|---|
-| `public/fig-01-studio.webp` (1000×1000) | Hero ring on the home page |
-| `public/fig-02-portrait.webp` (1000×1250) | Portrait plate on home and About |
+| `public/fig-01-studio-v2.webp` (1000×1000) | Hero ring on the home page |
+| `public/fig-02-portrait-v2.webp` (1000×1250) | Portrait plate on home and About |
 
 Both are 1× at roughly twice the rendered size, so they stay sharp on retina screens. If
 you re-shoot the portrait, replace the source and rebuild these two crops to match.
